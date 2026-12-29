@@ -1,0 +1,23 @@
+name: README Studio
+description: Updates the animated cards of a GitHub profile README made with README Studio.
+branding:
+  icon: activity
+  color: green
+
+inputs:
+  token:
+    description: Reads your GitHub numbers. The default reaches public data only.
+    default: ${{ github.token }}
+  include-private:
+    description: Set to true to count private repositories. Needs a personal token in "token".
+    default: "false"
+  config:
+    description: Path of the file exported by README Studio.
+    default: profile.config.json
+  commit:
+    description: Set to false to leave the updated files uncommitted.
+    default: "true"
+
+runs:
+  using: node24
+  main: dist/index.js

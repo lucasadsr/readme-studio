@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Emerald and Violet are dark. Light is the only light one */
+@custom-variant dark (&:where(:root:not([data-theme="light"]) *));
+
+/* State variants that shadcn/ui components expect, for Radix data-state attributes */
+@custom-variant data-open (&:where([data-state="open"]));
+@custom-variant data-closed (&:where([data-state="closed"]));
+@custom-variant data-checked (&:where([data-state="checked"]));
+@custom-variant data-unchecked (&:where([data-state="unchecked"]));
+
+/*
+ * GitHub's own colors, from the published @primer/primitives tokens. The README is
+ * shown where it will live, so the interface around it speaks the same language.
+ */
+:root {
+  color-scheme: dark;
+  --canvas: #0d1117;
+  --canvas-muted: #151b23;
+  --canvas-inset: #010409;
+  --line: #3d444d;
+  --line-strong: #656c76;
+  --ink: #f0f6fc;
+  --soft: #9198a1;
+  --action: #238636;
+  --action-hover: #29903b;
+  --control: #212830;
+  --control-hover: #262c36;
+  --success: #3fb950;
+  --danger: #f85149;
+  --guide: #4493f8;
+  --guide-muted: #388bfd1a;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #ffffff;
+  --canvas-muted: #f6f8fa;
+  --canvas-inset: #f6f8fa;
+  --line: #d1d9e0;
+  --line-strong: #818b98;
+  --ink: #1f2328;
+  --soft: #59636e;
+  --action: #1f883d;
+  --action-hover: #1c8139;
+  --control: #f6f8fa;
+  --control-hover: #eff2f5;
+  --success: #1a7f37;
+  --danger: #d1242f;
+  --guide: #0969da;
+  --guide-muted: #ddf4ff;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--canvas);
+  --card-foreground: var(--ink);
+  --popover: var(--canvas-muted);
+  --popover-foreground: var(--ink);
+  --primary: var(--action);
+  --primary-foreground: #ffffff;
+  --secondary: var(--control);
+  --secondary-foreground: var(--ink);
+  --muted: var(--canvas-muted);
+  --muted-foreground: var(--soft);
+  --accent: var(--control-hover);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--guide);
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --color-guide: var(--guide);
+  --color-guide-muted: var(--guide-muted);
+  --color-inset: var(--canvas-inset);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-primary-hover: var(--action-hover);
+  --color-success: var(--success);
+  --color-strong: var(--line-strong);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Mona Sans, GitHub's typeface, wide. Only for the name and the headline */
+@utility display {
+  font-family: var(--font-mona), var(--font-sans);
+  font-stretch: 125%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  body {
+    @apply bg-background text-sm text-foreground;
+  }
+}
+
+/* The README grows from the start screen into the editor */
+::view-transition-group(sheet) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

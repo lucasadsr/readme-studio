@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "username": "lucasadsr",
+  "theme": "emerald",
+  "prompt": { "user": "lucas", "host": "recife" },
+  "blocks": [
+    {
+      "id": "header", "type": "header",
+      "name": "Lucas Ribeiro",
+      "headline": "SOFTWARE ENGINEER · WEB AND MOBILE",
+      "tagline": "REACT · NEXT.JS · REACT NATIVE · TYPESCRIPT · NODE.JS · GO",
+      "phrases": [
+        "fluid interfaces with Next.js and React",
+        "mobile apps with React Native and Expo",
+        "open source components at Pittaya UI",
+        "APIs with Node.js and Go",
+        "features with spec-driven development"
+      ],
+      "facts": [
+        { "label": "role", "value": "Software Engineer" },
+        { "label": "company", "value": "Ativos Precatórios" },
+        { "label": "focus", "value": "Front-end · Web · Mobile" },
+        { "label": "stack", "value": "Next.js · React Native · TS" },
+        { "label": "ai", "value": "Claude Code · Cursor · SDD" },
+        { "label": "oss", "value": "Pittaya UI" },
+        { "label": "product", "value": "agrupe.app" }
+      ]
+    },
+    {
+      "id": "links", "type": "links",
+      "items": [
+        { "label": "Portfolio", "url": "https://portifolio-lucas-ribeiro.vercel.app/" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/lucasadsr" },
+        { "label": "Agrupe", "url": "https://agrupe.app" },
+        { "label": "Pittaya UI", "url": "https://github.com/pittaya-ui" }
+      ]
+    },
+    {
+      "id": "about", "type": "about",
+      "title": { "command": "whoami", "label": "About" },
+      "bio": "Front-end focused Software Engineer with 3+ years of experience building scalable web and mobile apps, from fintech platforms to social impact products. I also work with Node.js and Go when a project needs it.",
+      "facts": [
+        { "label": "Now", "value": "Building Celer at Ativos Precatórios", "tone": 1 },
+        { "label": "Product", "value": "Agrupe, a shared calendar app for groups", "tone": 2 },
+        { "label": "Open source", "value": "Co-creator of Pittaya UI, a React component library", "tone": 3 },
+        { "label": "Education", "value": "BSc in Computer Science, UNINASSAU (2022 — 2026)", "tone": 5 },
+        { "label": "Based in", "value": "Recife, Brazil", "tone": 4 }
+      ]
+    },
+    {
+      "id": "work", "type": "work",
+      "title": { "command": "git log --author=lucas --career", "label": "Experience" },
+      "jobs": [
+        {
+          "period": "Jan 2025 — present", "role": "Software Engineer", "company": "Ativos Precatórios",
+          "description": "Building Celer, a one-stop platform to manage and trade precatórios (court-ordered government debt): complex state, optimized async data, strict validation, reusable UI.",
+          "stack": ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "Zod", "shadcn/ui"]
+        },
+        {
+          "period": "Mar 2024 — Jan 2025", "role": "Software Engineer Intern", "company": "Grupo Ser Educacional",
+          "description": "Built web and mobile apps with a focus on performance and accessibility, plus internal admin dashboards that replaced manual workflows.",
+          "stack": ["React", "Next.js", "React Native", "Expo", "Tailwind CSS"]
+        }
+      ]
+    },
+    {
+      "id": "ai", "type": "steps",
+      "title": { "command": "cat .spec/workflow.md", "label": "AI workflow" },
+      "intro": "AI is part of my daily work, guided by Spec-Driven Development (SDD): the spec comes before the code, and every change is checked before the PR.",
+      "steps": [
+        { "name": "Spec", "description": "Context, scope and acceptance criteria", "tone": 3 },
+        { "name": "Plan", "description": "Small technical steps that can be verified", "tone": 4 },
+        { "name": "Build", "description": "Agents implement, following the spec", "tone": 1 },
+        { "name": "Review", "description": "Build, types, lint and browser checks", "tone": 2 }
+      ],
+      "tools": ["Claude Code", "Cursor", "Agent Skills", "Custom Agents", "MCP"]
+    },
+    {
+      "id": "projects", "type": "projects",
+      "title": { "command": "ls ~/projects --featured", "label": "Projects" },
+      "items": [
+        {
+          "name": "Pittaya UI", "url": "https://github.com/pittaya-ui/ui-kit", "kicker": "Library · React", "status": "OPEN SOURCE", "tone": 3,
+          "description": "Accessible, customizable React components built on Radix UI, with a CLI to install only what you need.",
+          "stack": ["TypeScript", "Tailwind", "Radix UI"]
+        },
+        {
+          "name": "Agrupe", "url": "https://agrupe.app", "kicker": "Product · PWA", "status": "LIVE", "tone": 1,
+          "description": "Shared calendar for families, friends and small teams: groups, invites, roles and reminders.",
+          "stack": ["Next.js", "Supabase", "TanStack Query"]
+        },
+        {
+          "name": "WeatherNow", "url": "https://github.com/lucasadsr/WeatherNow", "kicker": "Mobile · Cross-platform", "status": "PUBLIC", "tone": 2,
+          "description": "Weather app for iOS, Android and web, with geolocation, favorite cities and 5-day forecasts.",
+          "stack": ["Expo", "React Native", "Reanimated"]
+        },
+        {
+          "name": "Gopportunities", "url": "https://github.com/lucasadsr/gopportunities", "kicker": "Back-end · REST API", "status": "PUBLIC", "tone": 5,
+          "description": "API for managing job openings, with full CRUD and auto-generated Swagger documentation.",
+          "stack": ["Go", "Gin", "GORM", "SQLite"]
+        }
+      ]
+    },
+    {
+      "id": "stack", "type": "stack",
+      "title": { "command": "cat package.json", "label": "Tech stack" },
+      "groups": [
+        { "name": "Front-end", "items": ["TypeScript", "React", "Next.js", "React Native", "Expo", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Zustand", "Redux", "Zod"] },
+        { "name": "Back-end", "items": ["Node.js", "NestJS", "Express", "Go", "Python", "PostgreSQL", "Supabase", "Prisma", "Drizzle", "MySQL", "MongoDB", "SQLite"] },
+        { "name": "Tools", "items": ["Jest", "Testing Library", "Cypress", "Vitest", "GitHub Actions", "Docker", "Vercel", "Azure", "Git", "Vite", "Postman", "Figma"] }
+      ]
+    },
+    { "id": "stats", "type": "stats", "title": { "command": "git shortlog --all", "label": "Activity" } },
+    { "id": "languages", "type": "languages" },
+    { "id": "heatmap", "type": "heatmap" },
+    { "id": "footer", "type": "footer", "message": "exit 0 · thanks for stopping by" }
+  ]
+}

@@ -1,0 +1,50 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`render > matches the README snapshot 1`] = `
+"<!-- readme-studio:start -->
+
+<p align="center">
+  <img src="readme-studio/header.svg" width="100%" alt="Ada Example. SOFTWARE ENGINEER. TYPESCRIPT · GO · PYTHON." />
+</p>
+
+<p align="center">
+  <a href="https://github.com/ada-example"><img src="readme-studio/links.1.svg" alt="GitHub" /></a>
+  <a href="https://ada.example.com"><img src="readme-studio/links.2.svg" alt="Website" /></a>
+  <a href="https://www.linkedin.com/in/ada-example"><img src="readme-studio/links.3.svg" alt="Linkedin" /></a>
+</p>
+
+## <img src="readme-studio/about.title.svg" width="880" alt="01 / About" />
+
+<p align="center">
+  <img src="readme-studio/about.svg" width="880" alt="Software Engineer. I like small tools. Company: @example. Based in: Lisbon, Portugal. Website: ada.example.com." />
+</p>
+
+## <img src="readme-studio/projects.title.svg" width="880" alt="02 / Projects" />
+
+<p align="center">
+  <a href="https://github.com/ada/compass"><img src="readme-studio/projects.1.svg" width="49%" alt="compass: What compass does" /></a>
+  <a href="https://github.com/ada/lantern"><img src="readme-studio/projects.2.svg" width="49%" alt="lantern: What lantern does" /></a>
+  <a href="https://github.com/ada/harbor"><img src="readme-studio/projects.3.svg" width="49%" alt="harbor: What harbor does" /></a>
+</p>
+
+## <img src="readme-studio/stats.title.svg" width="880" alt="03 / Activity" />
+
+<p align="center">
+  <img src="readme-studio/stats.svg" width="880" alt="4,321 contributions since 2019, 1,234 in the last 12 months, 42 public repositories, 87 stars" />
+</p>
+
+<p align="center">
+  <img src="readme-studio/languages.svg" width="880" alt="Languages: TypeScript 61.2%, Go 28.8%, Python 10.0%" />
+</p>
+
+<p align="center">
+  <img src="readme-studio/heatmap.svg" width="880" alt="1,234 contributions in the last year, 225 active days" />
+</p>
+
+<p align="center">
+  <img src="readme-studio/footer.svg" width="100%" alt="exit 0 · thanks for stopping by" />
+</p>
+
+<!-- readme-studio:end -->
+"
+`;

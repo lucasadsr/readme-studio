@@ -1,0 +1,2 @@
+# GitHub runs the action straight from the repository, so its build has to be committed
+!/dist/

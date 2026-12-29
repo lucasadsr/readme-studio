@@ -1,0 +1,17 @@
+{
+  "name": "readme-studio",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "build:action": "pnpm --filter @readme-studio/action build",
+    "test": "pnpm -r --parallel test",
+    "typecheck": "pnpm -r --parallel typecheck"
+  },
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

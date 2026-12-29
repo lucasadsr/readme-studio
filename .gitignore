@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Secrets: only the example goes to the repository
+.env
+.env.*
+!.env.example
+
+# Build output and caches
+dist/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# System and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
