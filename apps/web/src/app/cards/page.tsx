@@ -1,3 +1,4 @@
+import { themeNames } from "@readme-studio/engine";
 import type { Metadata } from "next";
 import { cn } from "cn";
 import { sheetClass } from "@/components/block-images";
@@ -14,7 +15,7 @@ export default function Cards() {
   return (
     <SitePage
       title="Animated cards for your GitHub profile README"
-      intro={`There are ${blockTypes.length} cards. Use as many as you like, in any order, in three themes. They are SVG pictures saved in your own repository, so they keep working without this site.`}
+      intro={`There are ${blockTypes.length} cards. Use as many as you like, in any order, in ${themeNames.length} themes. They are SVG pictures saved in your own repository, so they keep working without this site.`}
     >
       {gallery.map(({ title, cards }) => (
         <SiteSection key={title} title={title}>

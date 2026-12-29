@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blockSchema, type Config, configSchema, createBlock, fetchGitHubData, type GitHubData, mergeReadme, render, type RenderCache, stillFrame, terminalPreset, themeNames, usedAssets, UserNotFoundError } from "../src";
+import { blockSchema, type Config, configSchema, createBlock, fetchGitHubData, type GitHubData, mergeReadme, render, type RenderCache, stillFrame, terminalPreset, themeNames, themes, usedAssets, UserNotFoundError } from "../src";
 import { languageShare } from "../src/github";
 import { graphemes, measure, MONO, truncate, wrap } from "../src/text";
 import { empty, hostile, typical } from "./fixtures";
@@ -44,6 +44,30 @@ describe.each([["typical", typical], ["empty", empty], ["hostile", hostile]])("%
     Object.values(files).forEach(assertWellFormed);
     for (const [, src] of readme.matchAll(/src="([^"]+)"/g)) expect(files).toHaveProperty([src!]);
   });
+});
+
+/** Contrast between two colors, from 1 to 21, as WCAG measures it. */
+function contrast(a: string, b: string): number {
+  const [low, high] = [a, b].map((hex) => {
+    const [r, g, blue] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * blue! + 0.05;
+  }).sort((x, y) => x - y);
+  return high! / low!;
+}
+
+it.each(themeNames)("keeps the %s theme readable", (name) => {
+  const { bg, panel, bar, text, soft, muted, accent, tones, levels } = themes[name];
+  for (const behind of [bg, panel, bar]) {
+    for (const color of [text, soft, muted]) expect(contrast(color, behind), `${color} on ${behind}`).toBeGreaterThanOrEqual(4.5);
+  }
+  for (const color of tones) expect(contrast(color, panel), `${color} on ${panel}`).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(accent, panel)).toBeGreaterThanOrEqual(3);
+  // Busier days stand out more
+  const steps = levels.map((color) => contrast(color, bg));
+  expect(steps).toEqual([...steps].sort((a, b) => a - b));
 });
 
 describe("render", () => {
