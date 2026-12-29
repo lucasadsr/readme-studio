@@ -1,58 +1,143 @@
-# README Studio
+<p align="center">
+  <a href="https://readme-studio-app.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="docs/cards/header-light.svg">
+      <img src="docs/cards/header-emerald.svg" width="100%" alt="README Studio. Type your username, drag the cards you like and publish in one click.">
+    </picture>
+  </a>
+</p>
 
-Builds animated GitHub profile READMEs from presets. Cards are SVG files that live in the user's own repository, so they do not depend on a stats service being online.
+<p align="center">
+  Type your GitHub username and get a profile README with animated cards, ready to publish.<br>
+  It is free, and you do not need to write any code.
+</p>
 
-- `packages/engine`: config + GitHub data → SVG cards and README. Pure TypeScript, the same code for the preview and the GitHub Action.
-- `apps/web`: the editor. Type a username, drag blocks, edit texts, then publish to the profile repository or download a zip. The draft stays in the browser.
-- `packages/action`: GitHub Action that redraws the cards every day inside the profile repository.
-- `examples`: complete configs, including blocks GitHub cannot fill in (experience, workflow, stack).
+<p align="center">
+  <a href="https://readme-studio-app.vercel.app">
+    <img src="docs/cards/button.svg" height="46" alt="Create your README">
+  </a>
+</p>
 
-## Run it
+<p align="center">
+  <img src="docs/demo.webp" width="100%" alt="A username is typed and a finished README appears. Then the theme changes, a card is dragged to another place and a job is filled in.">
+</p>
 
-```powershell
-pnpm install
-$env:GITHUB_TOKEN = gh auth token   # or create apps/web/.env.local from .env.example
-pnpm dev
-```
+## How it works
 
-`pnpm test` and `pnpm typecheck` cover all packages.
+1. **Type your username.** The page comes filled in with your pinned repositories, languages, contributions and links.
+2. **Make it yours.** Drag the cards around, change any text and pick a theme. What you see is what your profile will show.
+3. **Publish.** One click saves it to your profile repository. If you would rather do it by hand, download a zip.
 
-## The Action
+After that, the numbers take care of themselves: a GitHub Action in your own repository redraws the cards every day.
 
-It reads `profile.config.json`, redraws the cards and commits what changed. In `README.md` it only replaces the part between the `readme-studio` markers, and it never touches a README without them.
+## The cards
 
-GitHub runs `packages/action/dist` straight from the repository, so **run `pnpm build:action` and commit the result** after changing the action or the engine. A test fails when you forget.
+There are eleven, and you can use as many as you like. These come straight from your GitHub:
 
-Profiles run `lucasadsr/readme-studio/packages/action@v1`, so nothing reaches them until the tag moves: `git tag -f v1 && git push -f origin v1`. A fork sets `NEXT_PUBLIC_ACTION_REF` to its own copy.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/cards/projects-1-light.svg">
+    <img src="docs/cards/projects-1-emerald.svg" width="49%" alt="Project card with a description, topics and stars">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/cards/projects-2-light.svg">
+    <img src="docs/cards/projects-2-emerald.svg" width="49%" alt="Another project card, in a second color">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/cards/heatmap-light.svg">
+    <img src="docs/cards/heatmap-emerald.svg" width="100%" alt="The contributions of the last year as a 3D city">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/cards/stats-light.svg">
+    <img src="docs/cards/stats-emerald.svg" width="100%" alt="Contributions, repositories and stars">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/cards/languages-light.svg">
+    <img src="docs/cards/languages-emerald.svg" width="100%" alt="The most used languages">
+  </picture>
+</p>
 
-By default only public data is counted. For private repositories, the user saves a personal token as a secret and follows the comment in the exported workflow.
+<details>
+<summary><b>See the ones you fill in yourself</b></summary>
+<br>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/cards/work-light.svg">
+    <img src="docs/cards/work-emerald.svg" width="100%" alt="Jobs on a timeline">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/cards/steps-light.svg">
+    <img src="docs/cards/steps-emerald.svg" width="100%" alt="How you work, step by step">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/cards/stack-light.svg">
+    <img src="docs/cards/stack-emerald.svg" width="100%" alt="Your tools, in groups">
+  </picture>
+</p>
+</details>
 
-## Publish to GitHub
+The header, the links, the about card and the footer complete the set.
 
-The button needs a [GitHub App](https://github.com/settings/apps/new) and appears once its three `GITHUB_APP_*` values are set (see `apps/web/.env.example`). Settings of the app:
+## Three themes
 
-- Callback URL: `<site>/api/github/callback`. Add one per address, such as `http://localhost:3000/api/github/callback`.
-- "Request user authorization (OAuth) during installation" on, webhook off, installable on any account.
-- Repository permissions: Contents and Workflows, both "Read and write".
+<p align="center">
+  <img src="docs/cards/header-emerald.svg" width="32%" alt="Emerald theme">
+  <img src="docs/cards/header-violet.svg" width="32%" alt="Violet theme">
+  <img src="docs/cards/header-light.svg" width="32%" alt="Light theme">
+</p>
 
-People install the app on their profile repository once. After that a click publishes: the server draws the cards again from the config and writes everything in one commit. It never writes files sent by the browser. The token lives in an encrypted cookie for up to 8 hours and is not stored anywhere else. A README without our markers is only replaced, or kept below the cards, after the person chooses.
+## Questions
 
-`apps/web/test/fake-github.ts` stands in for GitHub in the tests. To try the button without touching a real repository, serve it and point `GITHUB_WEB_URL` and `GITHUB_API_URL` at it.
+<details>
+<summary><b>I already have a README. Will I lose it?</b></summary>
+<br>
 
-## Host it
+No. The site asks first, and you choose between replacing it and putting the cards above it. Either way, the old version stays in the history of your repository.
 
-The site runs on Vercel with `apps/web` as the root directory, and every push to `main` deploys it. It needs `GITHUB_TOKEN` and the three `GITHUB_APP_*` values. The token only reads public data: create it with no scopes, and never reuse the one from `gh`.
+</details>
 
-In the GitHub App, put the callback of the public address first. After an installation GitHub always uses the first one.
+<details>
+<summary><b>What can it access in my account?</b></summary>
+<br>
 
-## Add a block type
+Only the repositories you choose, and your profile repository is enough. There it can write files and workflows, which is how the README and the daily update get in. You can [remove it](https://github.com/settings/installations) whenever you want, or skip it altogether and download the zip.
 
-1. Describe it in `packages/engine/src/config.ts` and draw it in `packages/engine/src/blocks`.
-2. Connect it in `render.ts`, and in `presets.ts` if it needs starting content.
-3. Give it a name and icon in `apps/web/src/lib/blocks.ts` and a form in `apps/web/src/lib/forms.ts`.
+</details>
 
-TypeScript points out steps 2 and 3 if you forget them.
+<details>
+<summary><b>What happens to my profile if the site goes offline?</b></summary>
+<br>
 
-## License
+Nothing. The cards are files in your own repository, and the daily update runs there too.
 
-[MIT](LICENSE). Not affiliated with GitHub.
+</details>
+
+<details>
+<summary><b>Can I change it later?</b></summary>
+<br>
+
+Yes. Your browser keeps the draft. On another computer, press "Open a saved page" and choose the `profile.config.json` of your profile repository.
+
+</details>
+
+<details>
+<summary><b>Can I write my own text around the cards?</b></summary>
+<br>
+
+Yes. The update only touches what is between the two `readme-studio` comments in your README. Everything outside them is yours.
+
+</details>
+
+<details>
+<summary><b>Are my private repositories counted?</b></summary>
+<br>
+
+Not at first, because the update only reads public data. To count them, save a personal token as a secret and follow the comment in `.github/workflows/readme-studio.yml`.
+
+</details>
+
+## Take part
+
+Found a problem or want a new card? [Open an issue](https://github.com/lucasadsr/readme-studio/issues/new). To run the project or change the code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Made by [@lucasadsr](https://github.com/lucasadsr) under the [MIT license](LICENSE). Not affiliated with GitHub.
