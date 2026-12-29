@@ -3,13 +3,14 @@
 import { configSchema, type GitHubData, render, terminalPreset, type ThemeName } from "@readme-studio/engine";
 import { LinkIcon, LocationIcon, OrganizationIcon } from "@primer/octicons-react";
 import { LoaderCircle } from "lucide-react";
-import { type ChangeEvent, type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { type ChangeEvent, type FormEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "@/components/avatar";
 import { BlockImages } from "@/components/block-images";
 import { PanelSection } from "@/components/box";
 import { CardFace } from "@/components/card-face";
 import { Logo } from "@/components/logo";
 import { ReadmeBox } from "@/components/readme-box";
+import { SiteLinks } from "@/components/site-links";
 import { ThemePicker, useThemePreviews } from "@/components/theme-picker";
 import { Button } from "@/components/ui/button";
 import { blockInfo, type BlockType, blockTypes } from "@/lib/blocks";
@@ -49,7 +50,10 @@ function ProfileColumn({ login, photo, data }: { login: string; photo: string | 
   );
 }
 
-export function StartScreen({ onDone }: { onDone: () => void }) {
+export function StartScreen({ ready, onDone }: {
+  /** False in the HTML from the server, which leaves out most pictures: all of them would weigh over half a megabyte. */
+  ready: boolean; onDone: () => void;
+}) {
   const draft = useStudio((s) => s.config);
   const draftData = useStudio((s) => s.data);
   const start = useStudio((s) => s.start);
@@ -60,12 +64,13 @@ export function StartScreen({ onDone }: { onDone: () => void }) {
   const [settled, setSettled] = useState("");
   const [asked, setAsked] = useState<{ type: BlockType } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const nameInput = useRef<HTMLInputElement>(null);
   const preview = useRef<HTMLElement>(null);
   const typed = username.trim();
   const light = theme === "light";
   useStudioTheme(theme);
 
-  const rest = useMemo(() => sampleRest(theme), [theme]);
+  const rest = useMemo(() => (ready ? sampleRest(theme) : []), [theme, ready]);
   const top = useMemo(() => sampleTop(typed, theme, loading), [typed, theme, loading]);
   // A saved draft waits here until the person starts something else or asks for the example
   const saved = useMemo(
@@ -76,7 +81,12 @@ export function StartScreen({ onDone }: { onDone: () => void }) {
   const shownLogin = saved ? draft!.username : typed || "your-name";
   // The picture confirms whose username it is. It waits for a pause in the typing
   const photo = saved ? draft!.username : typed === settled && configSchema.shape.username.safeParse(typed).success ? typed : null;
-  const themePreviews = useThemePreviews(previewHeader, previewConfig, sampleData);
+  const themePreviews = useThemePreviews(ready ? previewHeader : undefined, previewConfig, sampleData);
+
+  // Someone may type before the page starts to listen
+  useLayoutEffect(() => {
+    if (nameInput.current?.value) setUsername(nameInput.current.value);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setSettled(typed), 500);
@@ -123,7 +133,7 @@ export function StartScreen({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col lg:h-dvh">
+    <div data-start className="flex min-h-dvh flex-col lg:h-dvh">
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b bg-inset px-4 sm:px-6">
         <Logo />
         <Button variant="outline" onClick={() => fileInput.current?.click()} disabled={loading}>Open a saved page</Button>
@@ -135,6 +145,9 @@ export function StartScreen({ onDone }: { onDone: () => void }) {
           <h1 className="display text-[1.625rem] leading-[1.15] font-extrabold tracking-[-0.025em]">
             Type your username.<br />Get a finished README.
           </h1>
+          <p className="-mt-3 text-muted-foreground">
+            A free GitHub profile README generator. It turns your public data into animated cards that you can edit, rearrange and publish.
+          </p>
 
           <form onSubmit={create}>
             <label htmlFor="username" className="mb-1.5 block font-semibold">GitHub username</label>
@@ -142,13 +155,13 @@ export function StartScreen({ onDone }: { onDone: () => void }) {
               <div className="flex h-10 min-w-0 overflow-hidden rounded-md border bg-background sm:flex-1 focus-within:border-guide focus-within:ring-1 focus-within:ring-guide has-aria-invalid:border-destructive">
                 <span aria-hidden className="flex items-center border-r bg-muted px-3 text-muted-foreground">github.com/</span>
                 <input
-                  id="username" value={username} onChange={(e) => setUsername(e.target.value)} required autoFocus
+                  ref={nameInput} id="username" value={username} onChange={(e) => setUsername(e.target.value)} required autoFocus
                   autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={39} placeholder="your-name"
                   aria-invalid={error ? true : undefined} aria-describedby="start-error"
                   className="min-w-0 flex-1 bg-transparent px-3 outline-none placeholder:text-muted-foreground max-sm:text-base"
                 />
               </div>
-              <Button type="submit" disabled={loading} className="h-10 px-4 disabled:opacity-100">
+              <Button type="submit" disabled={loading || !ready} className="h-10 px-4 disabled:opacity-100">
                 {loading && <LoaderCircle className="animate-spin" aria-hidden />}
                 {loading ? "Creating" : "Create README"}
               </Button>
@@ -169,7 +182,7 @@ export function StartScreen({ onDone }: { onDone: () => void }) {
                 <li key={type}>
                   <button type="button" onClick={() => setAsked({ type })} aria-label={`Show ${blockInfo[type].label} in the example`} className="group block w-full text-left text-[0.8125rem] outline-none">
                     <CardFace
-                      type={type} section={type === "header" ? top : rest.find((s) => s.blockId === type)} light={light} width={112}
+                      type={type} section={type === "header" ? (ready ? top : undefined) : rest.find((s) => s.blockId === type)} light={light} width={112}
                       className="h-16 outline-2 outline-transparent group-hover:outline-guide group-focus-visible:outline-guide"
                     />
                     <span className="mt-1 block truncate">{blockInfo[type].label}</span>
@@ -179,9 +192,10 @@ export function StartScreen({ onDone }: { onDone: () => void }) {
             </ul>
           </PanelSection>
 
-          <p className="mt-auto text-xs text-muted-foreground">
-            Reads public GitHub data only. Not affiliated with GitHub.
-          </p>
+          <footer className="mt-auto text-xs text-muted-foreground">
+            <SiteLinks />
+            <p className="mt-2">Reads public GitHub data only. Not affiliated with GitHub.</p>
+          </footer>
         </div>
 
         {/* The example scrolls on its own, and its README becomes the page of the editor */}

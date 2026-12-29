@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  Type your GitHub username and get a profile README with animated cards, ready to publish.<br>
-  It is free, and you do not need to write any code.
+  README Studio is a free GitHub profile README generator.<br>
+  Type your username and get a page with animated cards, ready to publish. You do not need to write any code.
 </p>
 
 <p align="center">
@@ -76,7 +76,7 @@ There are eleven, and you can use as many as you like. These come straight from 
 </p>
 </details>
 
-The header, the links, the about card and the footer complete the set.
+The header, the links, the about card and the footer complete the set. [See all of them on the site](https://readme-studio-app.vercel.app/cards).
 
 ## Three themes
 
@@ -87,6 +87,8 @@ The header, the links, the about card and the footer complete the set.
 </p>
 
 ## Questions
+
+New to profile READMEs? Start with [how to create one](https://readme-studio-app.vercel.app/guide).
 
 <details>
 <summary><b>I already have a README. Will I lose it?</b></summary>

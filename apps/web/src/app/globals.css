@@ -125,6 +125,11 @@
   }
 }
 
+/* A saved draft is about to open. See lib/draft.ts */
+:root[data-draft] [data-start] {
+  visibility: hidden;
+}
+
 /* The README grows from the start screen into the editor */
 ::view-transition-group(sheet) {
   animation-duration: 450ms;

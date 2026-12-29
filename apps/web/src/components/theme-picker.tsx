@@ -43,7 +43,7 @@ export function ThemePicker({ value, previews, rows = false, onChange }: {
               <span className={cn("block overflow-hidden", sheetClass(name === "light"), rows ? "h-10 w-36 shrink-0 rounded-sm border" : "border-b p-1")}>
                 {image
                   ? <Card image={{ ...image, alt: "", width: "100%" }} still className={cn("block", rows && "w-60 max-w-none")} />
-                  : <span className="block h-10" style={{ background: themes[name].accent }} />}
+                  : <span className={cn("block", rows ? "h-10" : "aspect-[10/3]")} style={{ background: themes[name].accent }} />}
               </span>
               <span className={cn("flex items-center gap-2", !rows && "px-2 py-1.5 text-[0.8125rem]", chosen && "font-semibold")}>
                 <input

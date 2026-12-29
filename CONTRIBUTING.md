@@ -25,8 +25,9 @@ Before sending a change, run `pnpm typecheck` and `pnpm test`. Both cover all pa
 1. Describe it in `packages/engine/src/config.ts` and draw it in `packages/engine/src/blocks`.
 2. Connect it in `render.ts`, and in `presets.ts` if it needs starting content.
 3. Give it a name and a hint in `apps/web/src/lib/blocks.ts`, and a form in `apps/web/src/lib/forms.ts`.
+4. Add an example to `apps/web/src/lib/sample.ts` and describe it in `apps/web/src/lib/gallery.ts`, which makes the `/cards` page.
 
-TypeScript points out steps 2 and 3 if you forget them. If the look of the cards changes, `pnpm build:docs` redraws the pictures of the README.
+TypeScript points out steps 2 and 3 if you forget them, and a test points out step 4. If the look of the cards changes, `pnpm build:docs` redraws the pictures of the README.
 
 ## The Action
 
@@ -51,3 +52,11 @@ The server draws the cards again from the config and writes everything in one co
 ## Host it
 
 The site runs on Vercel with `apps/web` as the root directory, and every push to `main` deploys it. It needs `GITHUB_TOKEN` and the three `GITHUB_APP_*` values. The token only reads public data: create it with no scopes, and never reuse the one from `gh`.
+
+The pages are made during the build, so deploy again after changing the `GITHUB_APP_*` values.
+
+## Search engines
+
+- The start screen is part of the HTML. It must not depend on the browser in its first render, or the page arrives empty. `apps/web/test/start.test.tsx` watches over this.
+- Titles, descriptions and addresses come from `metadata` in `layout.tsx` and in each page. A new page also goes in `apps/web/src/app/sitemap.ts`.
+- The public address comes from Vercel (`apps/web/src/lib/site.ts`), so a custom domain needs no change in the code. It does need its own callback URL in the GitHub App, and drafts saved under the old address stay there.

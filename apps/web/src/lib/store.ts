@@ -2,6 +2,7 @@ import { type Block, type Config, createBlock, type GitHubData, uniqueId } from 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { BlockType } from "./blocks";
+import { DRAFT_KEY } from "./draft";
 
 const HISTORY_LIMIT = 100;
 /** Typing in the same field within this time counts as one undo step. */
@@ -101,7 +102,7 @@ export const useStudio = create<StudioState>()(
       },
     }),
     {
-      name: "readme-studio", version: 1,
+      name: DRAFT_KEY, version: 1,
       partialize: ({ data, fetchedAt, config }) => ({ data, fetchedAt, config }),
       // The server has no localStorage, so the draft is read after the page mounts
       skipHydration: true,
