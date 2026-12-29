@@ -13,6 +13,7 @@ it("sends the start screen in the HTML, with links to the other pages", () => {
   for (const type of blockTypes) expect(html).toContain(blockInfo[type].label);
   expect(html).toContain('href="/cards"');
   expect(html).toContain('href="/guide"');
+  expect(html).toMatch(/<a href="https:\/\/github\.com\/lucasadsr\/readme-studio"[^>]*aria-label="Star README Studio on GitHub"/);
 });
 
 it("keeps the heavy pictures out of that HTML", () => {

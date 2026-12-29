@@ -18,6 +18,7 @@ import { BlockPanel, PagePanel, PageTheme } from "@/components/inspector";
 import { Logo } from "@/components/logo";
 import { Publish } from "@/components/publish";
 import { Rail } from "@/components/rail";
+import { StarButton } from "@/components/star-button";
 import { Button } from "@/components/ui/button";
 import { blockInfo, type BlockType } from "@/lib/blocks";
 import { type Drop, parseDragId, planDrop } from "@/lib/drop";
@@ -191,6 +192,7 @@ export function Editor({ canPublish, onNew }: { canPublish: boolean; onNew: () =
           <Avatar login={config.username} className="size-5 shrink-0" /> <span className="truncate">{config.username}</span>
         </Button>
         <div className="ml-auto flex shrink-0 items-center gap-1">
+          <StarButton className="mr-2 max-md:hidden" />
           <Button variant="ghost" size="icon" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo (Ctrl+Z)">
             <UndoIcon />
           </Button>

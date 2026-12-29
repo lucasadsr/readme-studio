@@ -11,6 +11,7 @@ import { CardFace } from "@/components/card-face";
 import { Logo } from "@/components/logo";
 import { ReadmeBox } from "@/components/readme-box";
 import { SiteLinks } from "@/components/site-links";
+import { StarButton } from "@/components/star-button";
 import { ThemePicker, useThemePreviews } from "@/components/theme-picker";
 import { Button } from "@/components/ui/button";
 import { blockInfo, type BlockType, blockTypes } from "@/lib/blocks";
@@ -136,7 +137,10 @@ export function StartScreen({ ready, onDone }: {
     <div data-start className="flex min-h-dvh flex-col lg:h-dvh">
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b bg-inset px-4 sm:px-6">
         <Logo />
-        <Button variant="outline" onClick={() => fileInput.current?.click()} disabled={loading}>Open a saved page</Button>
+        <div className="flex items-center gap-2">
+          <StarButton className="max-sm:px-2 max-[24.25rem]:hidden" />
+          <Button variant="outline" onClick={() => fileInput.current?.click()} disabled={loading}>Open a saved page</Button>
+        </div>
         <input ref={fileInput} type="file" accept=".json,application/json" onChange={open} className="hidden" aria-label={`Saved page, ${CONFIG_FILE}`} />
       </header>
 
