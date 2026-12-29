@@ -78,11 +78,14 @@ There are eleven, and you can use as many as you like. These come straight from 
 
 The header, the links, the about card and the footer complete the set. [See all of them on the site](https://readme-studio-app.vercel.app/cards).
 
-## Three themes
+## Six themes
 
 <p align="center">
   <img src="docs/cards/header-emerald.svg" width="32%" alt="Emerald theme">
   <img src="docs/cards/header-violet.svg" width="32%" alt="Violet theme">
+  <img src="docs/cards/header-ocean.svg" width="32%" alt="Ocean theme">
+  <img src="docs/cards/header-crimson.svg" width="32%" alt="Crimson theme">
+  <img src="docs/cards/header-amber.svg" width="32%" alt="Amber theme">
   <img src="docs/cards/header-light.svg" width="32%" alt="Light theme">
 </p>
 

@@ -19758,6 +19758,48 @@ var themes = {
     tones: ["#a78bfa", "#f472b6", "#38bdf8", "#facc15", "#4ade80"],
     levels: ["#1b1929", "#3b2a78", "#5b3fc0", "#8b5cf6", "#c4b5fd"]
   },
+  ocean: {
+    label: "Ocean",
+    bg: "#080b12",
+    panel: "#0e131d",
+    bar: "#161d2a",
+    border: "#253044",
+    text: "#f0f6ff",
+    soft: "#c0cad9",
+    muted: "#8593a8",
+    faint: "#3b4a61",
+    accent: "#3b82f6",
+    tones: ["#60a5fa", "#2dd4bf", "#f472b6", "#fbbf24", "#a78bfa"],
+    levels: ["#161d2a", "#1e3a75", "#1d56c4", "#3b82f6", "#93c5fd"]
+  },
+  crimson: {
+    label: "Crimson",
+    bg: "#0f0a0a",
+    panel: "#171011",
+    bar: "#221819",
+    border: "#362628",
+    text: "#fef2f2",
+    soft: "#d6c5c6",
+    muted: "#a08b8d",
+    faint: "#574245",
+    accent: "#ef4444",
+    tones: ["#f87171", "#fb923c", "#38bdf8", "#facc15", "#c084fc"],
+    levels: ["#221819", "#5f1a1d", "#a32024", "#ef4444", "#fca5a5"]
+  },
+  amber: {
+    label: "Amber",
+    bg: "#0e0b07",
+    panel: "#16120c",
+    bar: "#211b12",
+    border: "#352c1e",
+    text: "#fffbeb",
+    soft: "#d6ccba",
+    muted: "#9f927c",
+    faint: "#564a37",
+    accent: "#f59e0b",
+    tones: ["#fbbf24", "#fb7185", "#22d3ee", "#a3e635", "#c084fc"],
+    levels: ["#211b12", "#5c3a0a", "#a1620b", "#f59e0b", "#fde08a"]
+  },
   light: {
     label: "Light",
     bg: "#ffffff",

@@ -35,7 +35,7 @@ It reads `profile.config.json`, redraws the cards and commits what changed. In `
 
 GitHub runs `packages/action/dist` straight from the repository, so **run `pnpm build:action` and commit the result** after changing the action or the engine. A test fails when you forget.
 
-Profiles run `lucasadsr/readme-studio/packages/action@v1`, so nothing reaches them until the tag moves: `git tag -f v1 && git push -f origin v1`. A fork sets `NEXT_PUBLIC_ACTION_REF` to its own copy.
+Profiles run `lucasadsr/readme-studio/packages/action@v1`, so nothing reaches them until the tag moves: `git tag -f v1 && git push -f origin v1`. After adding a card or a theme, move the tag before the site goes out, or the daily update refuses the profiles that use it. A fork sets `NEXT_PUBLIC_ACTION_REF` to its own copy.
 
 ## Publish to GitHub
 
