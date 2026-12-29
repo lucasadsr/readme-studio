@@ -39,6 +39,12 @@ People install the app on their profile repository once. After that a click publ
 
 `apps/web/test/fake-github.ts` stands in for GitHub in the tests. To try the button without touching a real repository, serve it and point `GITHUB_WEB_URL` and `GITHUB_API_URL` at it.
 
+## Host it
+
+The site runs on Vercel with `apps/web` as the root directory, and every push to `main` deploys it. It needs `GITHUB_TOKEN` and the three `GITHUB_APP_*` values. The token only reads public data: create it with no scopes, and never reuse the one from `gh`.
+
+In the GitHub App, put the callback of the public address first. After an installation GitHub always uses the first one.
+
 ## Add a block type
 
 1. Describe it in `packages/engine/src/config.ts` and draw it in `packages/engine/src/blocks`.
